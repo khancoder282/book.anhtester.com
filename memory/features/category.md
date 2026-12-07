@@ -13,6 +13,7 @@ Code: `backend/src/routers/category-controller.ts`. Prefix: `/api/category-book`
 
 - Cột `Category.isActive Boolean @default(true)`. Bật/tắt bằng `PUT /api/category-book` `{ name, isActive }` (frontend: `Category.setStatus`).
 - Category **tắt**: ẩn khỏi tab lọc ở trang Book (`filter-book.tsx`) và khỏi gợi ý trong ô Categories của form sách (`card-property.tsx`). **Không** ẩn sách, không chặn API: sách vẫn gắn được category tắt qua API, sách đã gắn vẫn giữ.
+- **Số sách cho khách** (2026-12-08): `bookCount` đếm mọi sách, khách chỉ thấy sách `AVAILABLE` ⇒ khi chưa đăng nhập frontend dùng `Category.getAvailable` (đếm lại bằng `GET /api/book?limit=1&search={categories…,status:"AVAILABLE"}` cho từng thể loại) ở trang Book (tab, băng rôn) và màn Category. Chi tiết: [mobile-sync.md#2026-12-08-01](../../plans/mobile-sync.md#2026-12-08-01).
 - Ngoại lệ: tab của category **đang chọn** (`?category=` trên URL) luôn hiện, kể cả khi tắt hoặc 0 sách, để link từ trang Category vẫn có tab được chọn.
 - Màn Category: cột **Status** (đã đăng nhập: `Switch`, đổi ngay trên UI rồi gọi API, lỗi thì tải lại; khách: nhãn On/Off), sắp xếp được. Tên category tắt hiện màu nhạt.
 

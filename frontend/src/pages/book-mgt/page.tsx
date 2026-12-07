@@ -79,7 +79,8 @@ export function BookView() {
       [auth]
     )
   );
-  const { data: categories = [] } = useRequest(useCallback(() => Category.get(), []));
+  // Khách chỉ thấy sách AVAILABLE nên đếm thể loại theo đó (Category.getAvailable)
+  const { data: categories = [] } = useRequest(auth ? Category.get : Category.getAvailable);
   const categoryCount = categories.filter((c) => c.isActive && c.bookCount > 0).length;
 
   const renderLinkNew = (() => {

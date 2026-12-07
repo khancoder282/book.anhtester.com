@@ -87,7 +87,11 @@ export function FilterBook({ config }: { config: ReturnUseFileterBook }) {
   const { t } = useTranslate();
   const { auth } = useAuth();
   const { setId, id } = useEdit();
-  const { data = [], request, setData } = useRequest(() => Category.get());
+  // Hàm cố định (không viết `() => Category.get()`: React Compiler bỏ qua component là gọi lại mỗi lần render).
+  // Khách chỉ thấy sách AVAILABLE nên số trên tab đếm theo đó (Category.getAvailable)
+  const { data = [], request, setData } = useRequest(
+    auth ? Category.get : Category.getAvailable
+  );
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 

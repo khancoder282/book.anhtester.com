@@ -54,7 +54,10 @@ export default function CategoryMgt() {
   const { t, lang } = useTranslate();
   // Message lỗi từ backend giữ nguyên (tiếng Anh), chỉ dịch câu dự phòng
   const errorMsg = (err: any) => err?.response?.data?.msg ?? t('common.somethingWrong');
-  const { data = [], loading, request, setData } = useRequest(Category.get);
+  // Khách: "n books" mở trang Book chỉ có sách AVAILABLE nên đếm theo đó (Category.getAvailable)
+  const { data = [], loading, request, setData } = useRequest(
+    auth ? Category.get : Category.getAvailable
+  );
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({
     key: 'name',

@@ -802,3 +802,26 @@ Trình duyệt / WebView từ chối response có nhiều giá trị `Allow-Orig
 | `backend/src/index.ts`, `backend/.env.example`, `README.md` | — | Không cần sửa code mobile, không cần build lại app iOS |
 
 **Mobile cần**: không. Sau deploy, chạy app iOS (Xcode) và đăng nhập thử.
+
+---
+
+<a id="2026-12-08-01"></a>
+## 2026-12-08-01 · Số sách theo thể loại sai ở chế độ khách (mobile báo, W27)
+
+**API**: không đổi. `GET /api/category-book` vẫn trả `bookCount` = mọi sách của thể loại (cả `UNAVAILABLE`).
+
+**Lỗi**: khách chỉ thấy sách `AVAILABLE` (`book-mgt/stores/filter.ts`), nhưng số trên tab thể loại, băng rôn "n categories" và nhãn "n books" ở màn Category lấy `bookCount` ⇒ trên production tab "Công nghệ thông tin 7" bấm vào chỉ có 6 cuốn (Khoa học 4/3, Tâm lý 6/5, Thiếu nhi 8/6, Văn học 12/11; tổng 40, đang bán 35).
+
+**Web** (chép nguyên bản sửa của mobile):
+- `book-mgt/api/categorys.ts`: thêm `Category.getAvailable` — lấy danh sách rồi đếm lại từng thể loại bằng `GET /api/book?limit=1&search={categories…, status: "AVAILABLE"}` (thể loại `bookCount` 0 thì bỏ qua); các lần gọi trùng thời điểm (băng rôn + tab) dùng chung một promise.
+- `book-mgt/page.tsx`, `book-mgt/components/filter-book.tsx`, `category-mgt/page.tsx`: `useRequest(auth ? Category.get : Category.getAvailable)`. Đã đăng nhập giữ `bookCount` (danh sách hiện mọi trạng thái).
+- `filter-book.tsx` trước gọi `useRequest(() => Category.get())` (callback inline — đúng kiểu từng gây vòng lặp `/category-book` ở mobile khi React Compiler bỏ qua component); giờ truyền hàm cố định.
+- Đã kiểm trên trình duyệt (khách, `/api` proxy đọc production): tab 6/3/5/9/5/5/6/11, bấm Công nghệ thông tin / Thiếu nhi / Văn học ra 6 / 6 / 11 cuốn; màn Category "View 6 book(s)…"; mỗi lần mở trang một lượt đếm, không lặp.
+- Locator: không đổi.
+
+| Web | Mobile | Việc |
+|---|---|---|
+| các file trên | cùng đường dẫn (commit mobile `855f965`) | Mobile sửa trước, đã kiểm trên emulator Pixel_10_Pro_XL |
+
+**Mobile cần**: không. Không cần deploy backend (chỉ frontend; web cần build + deploy như thường). Hướng gọn hơn về sau: backend trả thêm số sách `AVAILABLE` mỗi thể loại thì bỏ được 8 request đếm ở cả hai bên.
+
