@@ -40,6 +40,7 @@ Repo mobile: `../mobile-book.anhtester.com`. Đây là app Capacitor dùng **g�
 | [2026-11-22-01](#2026-11-22-01) | 2026-11-22 | Login: chỉ chuyển trang khi `/me` thành công, hết giật khi bấm avatar | Không | Không (nhưng production đang 500 ở route có guard, xem mục) | ⏳ Kiểm tra bên mobile |
 | [2026-11-23-01](#2026-11-23-01) | 2026-11-23 | Sửa header CORS bị lặp cho app Android (`Origin: https://localhost`) | Không đổi endpoint; bỏ header CORS của backend cho origin nginx đã lo | **Có** | Không cần sửa code (APK 1.0.0 chạy được sau deploy) |
 | [2026-12-11-01](#2026-12-11-01) | 2026-12-11 | App desktop Windows / macOS (Electron) trong repo mobile, tỉ lệ giao diện kiểu Telegram | Không | Không | ✅ Làm ở repo mobile (chưa commit) |
+| [2026-12-11-02](#2026-12-11-02) | 2026-12-11 | Web: chữ đếm tiếng Anh đúng số ít (`1 item`, `View 1 book`…) | Không | Không | Không cần (mobile đã sửa ở `3a54676`, còn `book(s)`) |
 
 ---
 
@@ -849,3 +850,20 @@ Trình duyệt / WebView từ chối response có nhiều giá trị `Allow-Orig
 - **My orders** (`pages/shop/orders-page.tsx`): màn rộng dùng tab vừa chữ + đường kẻ dưới thay cho 3 tab kéo giãn hết bề ngang; điện thoại giữ nguyên. Web có màn tương tự thì nên xem lại cùng vấn đề.
 - **Sửa lỗi**: chuỗi đếm tiếng Anh có dạng số ít `_one` (`1 item`, `1 book in your cart`, `1 view`, `Remove 1 book`, `1 category`...) — các namespace này chép từ web nên **web cũng đang sai** (`1 items`); cửa sổ không còn mở ra ngoài màn hình khi màn phụ đã rút; bấm Kiểm tra cập nhật lúc đang kiểm tra / tải thì báo; macOS so phiên bản với GitHub thay vì chỉ mở trang tải; tên gói `book-anhtester`. Đã thử trọn luồng tự cập nhật (tải → khởi động lại → cài → mở lại) bằng bản thử cài riêng.
 
+---
+
+<a id="2026-12-11-02"></a>
+## 2026-12-11-02 · Web: chữ đếm tiếng Anh đúng số ít
+
+**API**: không đổi. **Không cần deploy backend** (chỉ frontend; web build + deploy như thường).
+
+**Lỗi**: chữ đếm tiếng Anh luôn ở dạng nhiều: `Shopping cart (1 items)`, `1 views`, `Remove 1 books`, `1 categories`; màn Category viết `View 1 book(s)`, `1 book(s) will no longer belong…`.
+
+**Web đã làm**:
+- `frontend/src/locales/index.ts`: `pluralKey()` — `params.count` (số, hoặc chuỗi đã định dạng như `fNumber` trả `"1,234"`) thuộc dạng `"one"` của `Intl.PluralRules(lang)` thì dùng khoá `<key>_one` nếu có, không thì khoá gốc. Tiếng Việt không có dạng `"one"` nên luôn dùng khoá gốc.
+- Thêm `_one` (en) cho `shop.cart.count`, `shop.orders.itemsCount`, `bookstore.*.views`, `bookstore.detail.pages`, `category.summary`, `category.viewBooks`, `category.deleteWarning`, `promotion.books.removeAll`, `book.promotion.removeAll`. `category.viewBooks` / `deleteWarning` bỏ `(s)`. Bản `vi` có khoá `_one` trùng chữ để khớp kiểu `Translation`.
+- `db.columnCount` / `rowCount` giữ cách cũ (khoá `...One` riêng).
+- Đã kiểm trên trình duyệt: hàm dịch ra đúng 12 trường hợp en / vi; trang giỏ hàng khách với 1 cuốn hiện `Shopping cart (1 item)`.
+- Locator: không đổi. Test nào assert chữ `book(s)` / `1 items` cần sửa theo chữ mới.
+
+**Mobile**: dùng i18next, đã sửa các khoá `_one` tương tự ở commit `3a54676` của `mobile-app-book`. Còn `View {{count}} book(s)` / `book(s) will…` ở `category` — sửa khi tiện (thêm `_one`, bỏ `(s)`).

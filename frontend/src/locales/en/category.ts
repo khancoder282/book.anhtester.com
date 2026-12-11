@@ -4,6 +4,7 @@ export const category = {
   newCategory: 'New category',
   searchPlaceholder: 'Search category...',
   summary: '{count} categories · {links} book links',
+  summary_one: '{count} category · {links} book links',
   summaryFiltered: '{shown} of {count} categories · {links} of {totalLinks} book links',
   columns: {
     name: 'Name',
@@ -14,7 +15,8 @@ export const category = {
     active: 'On',
     inactive: 'Off',
   },
-  viewBooks: 'View {count} book(s) in "{name}"',
+  viewBooks: 'View {count} books in "{name}"',
+  viewBooks_one: 'View {count} book in "{name}"',
   statusToggle: 'Turn status of "{name}" on/off',
   statusHint: 'Inactive categories are hidden from the Book page tabs and the book form.',
   statusChanged: 'Category "{name}" is now {status}.',
@@ -32,5 +34,7 @@ export const category = {
   },
   deleteConfirm: 'Confirm you want to delete category "{name}".',
   deleteWarning:
-    '{count} book(s) will no longer belong to this category. The books themselves are not deleted.',
+    '{count} books will no longer belong to this category. The books themselves are not deleted.',
+  deleteWarning_one:
+    '{count} book will no longer belong to this category. The book itself is not deleted.',
 };

@@ -87,6 +87,7 @@ export const promotion = {
     title: 'Select book',
     subheader: 'Select book apply promotion',
     removeAll: 'Remove {count} books',
+    removeAll_one: 'Remove {count} book',
     columns: {
       name: 'Name',
       price: 'Price',

@@ -86,6 +86,7 @@ export const promotion: Translation<typeof en> = {
     title: 'Chọn sách',
     subheader: 'Chọn sách áp dụng khuyến mãi',
     removeAll: 'Bỏ chọn {count} sách',
+    removeAll_one: 'Bỏ chọn {count} sách',
     columns: {
       name: 'Tên',
       price: 'Giá',

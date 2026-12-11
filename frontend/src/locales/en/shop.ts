@@ -3,6 +3,7 @@ export const shop = {
   cart: {
     title: 'Shopping cart',
     count: '{count} items',
+    count_one: '{count} item',
     empty: 'Your cart is empty',
     emptyHint: 'Browse the bookstore and add the books you like.',
     browse: 'Browse books',
@@ -88,6 +89,7 @@ export const shop = {
     all: 'All',
     placedAt: 'Placed on {date}',
     itemsCount: '{count} items',
+    itemsCount_one: '{count} item',
     detail: 'Order details',
     back: 'My orders',
     cancel: 'Cancel order',

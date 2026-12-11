@@ -78,6 +78,7 @@ export const book: Translation<typeof en> = {
     title: 'Khuyến mãi',
     subheader: 'Chọn khuyến mãi',
     removeAll: 'Bỏ {count} khuyến mãi',
+    removeAll_one: 'Bỏ {count} khuyến mãi',
     price: {
       original: 'Giá gốc',
       current: 'Giá bán hiện tại',

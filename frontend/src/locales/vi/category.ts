@@ -7,6 +7,7 @@ export const category: Translation<typeof en> = {
   newCategory: 'Thêm danh mục',
   searchPlaceholder: 'Tìm danh mục...',
   summary: '{count} danh mục · {links} lượt gắn sách',
+  summary_one: '{count} danh mục · {links} lượt gắn sách',
   summaryFiltered: '{shown} / {count} danh mục · {links} / {totalLinks} lượt gắn sách',
   columns: {
     name: 'Tên',
@@ -18,6 +19,7 @@ export const category: Translation<typeof en> = {
     inactive: 'Tắt',
   },
   viewBooks: 'Xem {count} sách thuộc "{name}"',
+  viewBooks_one: 'Xem {count} sách thuộc "{name}"',
   statusToggle: 'Bật/tắt trạng thái của "{name}"',
   statusHint: 'Danh mục tắt sẽ ẩn khỏi tab lọc ở trang Sách và khỏi form sách.',
   statusChanged: 'Danh mục "{name}" đã chuyển sang {status}.',
@@ -35,4 +37,5 @@ export const category: Translation<typeof en> = {
   },
   deleteConfirm: 'Xác nhận xoá danh mục "{name}".',
   deleteWarning: '{count} sách sẽ không còn thuộc danh mục này. Bản thân sách không bị xoá.',
+  deleteWarning_one: '{count} sách sẽ không còn thuộc danh mục này. Bản thân sách không bị xoá.',
 };

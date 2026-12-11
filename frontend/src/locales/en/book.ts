@@ -76,6 +76,7 @@ export const book = {
     title: 'Promotion',
     subheader: 'Select promotion',
     removeAll: 'Remove {count} promotions',
+    removeAll_one: 'Remove {count} promotion',
     price: {
       original: 'Original price',
       current: 'Selling price now',

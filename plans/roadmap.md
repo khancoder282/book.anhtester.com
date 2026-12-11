@@ -53,6 +53,7 @@ Ký hiệu trạng thái: xem [README.md](README.md).
 | 2.24 | App mobile bản release không tải được dữ liệu: response cho origin `https://localhost` có 2 dòng `Access-Control-Allow-Origin` (backend `*` + nginx). Backend bỏ header CORS cho origin nginx đã lo (`PROXY_CORS_ORIGINS`) | ✅ 2026-11-23 (lên production 2026-11-24) | Chi tiết: [mobile-sync.md#2026-11-23-01](mobile-sync.md#2026-11-23-01) |
 | 2.25 | App iOS không đăng nhập được: origin `capacitor://localhost` chỉ nhận `Allow-Origin: *`, mà đăng nhập gửi kèm credentials. Backend trả đúng origin + `Allow-Credentials: true` cho origin trong `APP_CORS_ORIGINS` | ✅ 2026-11-25 (chờ deploy) | Chi tiết: [mobile-sync.md#2026-11-25-01](mobile-sync.md#2026-11-25-01) |
 | 2.26 | Số sách theo thể loại (tab trang Book, băng rôn, màn Category) ở chế độ khách đếm cả sách ngừng bán: đếm lại chỉ sách `AVAILABLE` (mobile báo W27) | ✅ 2026-12-08 | Chỉ frontend. Chi tiết: [mobile-sync.md#2026-12-08-01](mobile-sync.md#2026-12-08-01) |
+| 2.27 | Chữ đếm tiếng Anh đúng số ít: `1 item`, `1 view`, `1 page`, `View 1 book`, `Remove 1 book`, `1 category`… (trước là `1 items`, `book(s)`). `t()` chọn khoá `<key>_one` khi `count` là dạng "one" của ngôn ngữ (`Intl.PluralRules`) | ✅ 2026-12-11 | Chỉ frontend. Chi tiết: [mobile-sync.md#2026-12-11-02](mobile-sync.md#2026-12-11-02) |
 
 ## Đợt 3: Tính năng mới
 

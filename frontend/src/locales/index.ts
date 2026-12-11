@@ -119,8 +119,29 @@ const lookup = (lang: Lang, key: string): string | undefined => {
   return typeof value === 'string' ? value : undefined;
 };
 
+const pluralRules: Record<Lang, Intl.PluralRules> = {
+  en: new Intl.PluralRules('en'),
+  vi: new Intl.PluralRules('vi'),
+};
+
+/**
+ * Số ít / số nhiều: có `count` thuộc dạng "one" của ngôn ngữ (tiếng Anh: 1) thì dùng khoá `<key>_one`
+ * nếu có, ngược lại dùng khoá gốc (dạng nhiều). Tiếng Việt không có dạng "one" nên luôn dùng khoá gốc.
+ * VD `itemsCount: '{count} items'` + `itemsCount_one: '{count} item'`.
+ */
+function pluralKey(lang: Lang, key: TKey, params?: TParams): string {
+  const raw = params?.count;
+  // `count` có thể là chuỗi đã định dạng (fNumber: "1", "1,234"): chỉ lấy chữ số, phần nghìn không ảnh hưởng dạng "one"
+  const count =
+    typeof raw === 'number' ? raw : Number(String(raw ?? '').replace(/[^\d]/g, '') || Number.NaN);
+  if (!Number.isFinite(count) || pluralRules[lang].select(count) !== 'one') return key;
+  const oneKey = `${key}_one`;
+  return lookup(lang, oneKey) !== undefined ? oneKey : key;
+}
+
 function format(lang: Lang, key: TKey, params?: TParams): string {
-  const text = lookup(lang, key) ?? lookup('en', key) ?? key;
+  const resolved = pluralKey(lang, key, params);
+  const text = lookup(lang, resolved) ?? lookup('en', resolved) ?? key;
   if (!params) return text;
   return text.replace(/\{(\w+)\}/g, (match, name: string) =>
     name in params ? String(params[name]) : match
