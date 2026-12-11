@@ -844,3 +844,8 @@ Trình duyệt / WebView từ chối response có nhiều giá trị `Allow-Orig
 
 **Web cần**: không. Nếu muốn web có tỉ lệ giao diện thì trình duyệt đã có sẵn Ctrl + / −.
 
+**Bổ sung 2026-12-11 (tối)**
+- **Cập nhật phiên bản** (`electron/updater.cjs`, `electron-updater`): tự kiểm tra ngầm khi mở app + *Help → Check for updates…*, hộp thoại native tải / cài, tiến độ trên taskbar; nguồn là release *Latest* trên GitHub (`latest.yml` + `.exe` + `.blockmap`). macOS chỉ báo và mở trang tải (tự cập nhật cần ký Apple). Tham số `--no-update-check` cho test automation. Main process gộp kèm `electron-updater` thành `electron/main.bundle.cjs` (`bun run desktop:bundle-main`) vì bản đóng gói không có `node_modules`.
+- **My orders** (`pages/shop/orders-page.tsx`): màn rộng dùng tab vừa chữ + đường kẻ dưới thay cho 3 tab kéo giãn hết bề ngang; điện thoại giữ nguyên. Web có màn tương tự thì nên xem lại cùng vấn đề.
+- **Sửa lỗi**: chuỗi đếm tiếng Anh có dạng số ít `_one` (`1 item`, `1 book in your cart`, `1 view`, `Remove 1 book`, `1 category`...) — các namespace này chép từ web nên **web cũng đang sai** (`1 items`); cửa sổ không còn mở ra ngoài màn hình khi màn phụ đã rút; bấm Kiểm tra cập nhật lúc đang kiểm tra / tải thì báo; macOS so phiên bản với GitHub thay vì chỉ mở trang tải; tên gói `book-anhtester`. Đã thử trọn luồng tự cập nhật (tải → khởi động lại → cài → mở lại) bằng bản thử cài riêng.
+
