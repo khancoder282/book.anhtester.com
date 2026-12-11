@@ -64,6 +64,7 @@ Ký hiệu trạng thái: xem [README.md](README.md).
 | 3.4 | Nhật ký hoạt động (ai sửa gì, lúc nào) | ⏳ | |
 | 3.5 | Khu "Practice" cho automation: iframe, kéo thả, shadow DOM, cuộn vô hạn, date picker | ⏳ | |
 | 3.6 | Công tắc bật / tắt "bug mẫu" để dùng cho cả bài tìm bug lẫn retest | ⛔ Bỏ 2026-11-20 | User chốt sửa hết bug, không giữ bug mẫu |
+| 3.7 | **App desktop Windows / macOS** (Electron, trong repo `mobile-app-book`): cùng giao diện React với app mobile, tỉ lệ giao diện 80–200% kiểu Telegram (nút trên header, `Ctrl + / − / 0`, Ctrl + lăn chuột, menu View), menu cửa sổ vi/en, thanh cuộn mảnh; `id` HTML thành AutomationId để luyện **Appium 4 + WinCore**; test mẫu Java ở repo `appium-java-v4` | 🚧 2026-12-11 | Xong: bản cài Windows; suite WinCore (4 test zoom + 2 test Sign in) PASS 2 lần liên tiếp. Còn: build `.dmg` trên Mac, chạy các test cần tài khoản trên Windows. Chi tiết: [mobile-sync.md#2026-12-11-01](mobile-sync.md#2026-12-11-01) |
 
 ## Câu hỏi còn mở
 

@@ -1,0 +1,26 @@
+# App desktop (Electron) — Windows / macOS
+
+Lập 2026-12-11. Code ở repo mobile `D:\source-book.anhtester.com\mobile-app-book` (không phải `../mobile-book.anhtester.com` như ghi chú cũ), thư mục `electron/` + `src/desktop/`. Test mẫu Appium WinCore ở repo `D:\ANHTESTER\Appium\appium-java-v4`.
+
+## Quyết định đã chốt với user
+
+- Dùng **Electron** (nhanh, dùng lại code React của app mobile), không làm WPF native.
+- Desktop phải có **tăng / giảm cỡ chữ giao diện kiểu Telegram**: 80% → 200%, nấc 10%, nút trên header + `Ctrl + / − / 0` + Ctrl + lăn chuột + menu View, nhớ cho lần mở sau.
+- Thanh cuộn kiểu app desktop (mảnh, không mũi tên, chỉ hiện khi rê chuột), không để thanh cuộn xám của trình duyệt.
+- Test desktop dùng **Appium 4 + driver WinCore** (`appium-wincore-driver`, automationName `Wincore`, không cần WinAppDriver), viết trong `appium-java-v4`.
+- macOS: user tự build `.dmg` trên MacBook (`bun run desktop:dist:mac`).
+
+## Điều không đọc ra từ code
+
+- Chromium đưa `id` HTML ra **AutomationId** của UI Automation; `data-testid` không ra. `aria-label` / chữ ra **Name**. `role="status"` không lấy chữ bên trong làm Name ⇒ `zoom-value` có thêm `aria-label`.
+- Phần tử có `id` chỉ chứa chữ (`<p id="...-helper-text">`) bị gộp vào nút Text con, mất AutomationId ⇒ `preload.cjs` gắn `aria-label` = chữ (đánh dấu `data-desktop-label`), theo dõi bằng MutationObserver. `role="alert"/"status"` không giải quyết được (Name rỗng).
+- java-client 11: phần tử là `AppiumWebElement`, ép sang `RemoteWebElement` lỗi ⇒ dùng `AppBy.elementId()` khi gọi `windows: scrollIntoView / setFocus / maximize`.
+- Kết quả 2026-12-11: suite Windows 6/6 PASS hai lần liên tiếp (Appium 4.1.0 + WinCore 6.2.0).
+- Cửa sổ Electron bị cửa sổ khác che thì Chromium ngừng cập nhật cây accessibility (WinCore đọc cây cũ) ⇒ `main.cjs` tắt `CalculateNativeWinOcclusion` + backgrounding.
+- `app.setName` phải chạy trước khi đọc `userData`, nếu không settings rơi vào `%APPDATA%\book-ui-minimal`.
+- `net.fetch` đã giải nén body ⇒ proxy phải bỏ `content-encoding` / `content-length`.
+- Phím tắt gửi bằng CDP `Input.dispatchKeyEvent` **không** qua `before-input-event`; phím thật thì có.
+- Menu cửa sổ Electron trên Windows: nút File / Edit / View / Help không có Invoke pattern, AutomationId tự sinh (`view_1`...) ⇒ tìm theo Name, click chuột.
+- WinCore click bằng **chuột thật** vào giữa phần tử và gửi phím vào cửa sổ đang focus ⇒ phần tử ngoài vùng nhìn thấy phải `windows: scrollIntoView` trước, phím tắt phải `windows: setFocus` cửa sổ app trước. Lần đầu chạy thiếu hai bước này, click/phím rơi sang app khác trên máy user (app Maono bật lên).
+- Java (JDK 17) trên máy này: `Unable to establish loopback connection` khi TEMP không tạo được socket AF_UNIX ⇒ `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\gtmp` (hoặc thư mục ngắn khác).
+- Máy có Appium 2.15 cài toàn cục; Appium 4 + WinCore lúc kiểm được cài riêng trong scratchpad (`APPIUM_HOME` riêng, `-DAPPIUM_BINARY_PATH=.../appium/build/lib/main.js`).

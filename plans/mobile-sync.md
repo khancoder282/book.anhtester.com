@@ -39,6 +39,7 @@ Repo mobile: `../mobile-book.anhtester.com`. Đây là app Capacitor dùng **g�
 | [2026-11-21-12](#2026-11-21-12) | 2026-11-21 | Swagger favicon; `data-testid` cho mọi màn, `id` cho Login / Register | Không | Có (để Swagger production có favicon) | ⏳ Tuỳ chọn (locator giống web) |
 | [2026-11-22-01](#2026-11-22-01) | 2026-11-22 | Login: chỉ chuyển trang khi `/me` thành công, hết giật khi bấm avatar | Không | Không (nhưng production đang 500 ở route có guard, xem mục) | ⏳ Kiểm tra bên mobile |
 | [2026-11-23-01](#2026-11-23-01) | 2026-11-23 | Sửa header CORS bị lặp cho app Android (`Origin: https://localhost`) | Không đổi endpoint; bỏ header CORS của backend cho origin nginx đã lo | **Có** | Không cần sửa code (APK 1.0.0 chạy được sau deploy) |
+| [2026-12-11-01](#2026-12-11-01) | 2026-12-11 | App desktop Windows / macOS (Electron) trong repo mobile, tỉ lệ giao diện kiểu Telegram | Không | Không | ✅ Làm ở repo mobile (chưa commit) |
 
 ---
 
@@ -824,4 +825,22 @@ Trình duyệt / WebView từ chối response có nhiều giá trị `Allow-Orig
 | các file trên | cùng đường dẫn (commit mobile `855f965`) | Mobile sửa trước, đã kiểm trên emulator Pixel_10_Pro_XL |
 
 **Mobile cần**: không. Không cần deploy backend (chỉ frontend; web cần build + deploy như thường). Hướng gọn hơn về sau: backend trả thêm số sách `AVAILABLE` mỗi thể loại thì bỏ được 8 request đếm ở cả hai bên.
+
+---
+
+<a id="2026-12-11-01"></a>
+## 2026-12-11-01 · App desktop Windows / macOS (Electron)
+
+**API**: không đổi, **không cần deploy backend**. App desktop gọi `/api` tương đối qua giao thức `app://book`; main process Electron chuyển tiếp sang `https://book.anhtester.com` (đổi bằng `--api-url=` / `BOOK_API_URL`), nên không cần thêm origin vào CORS. Cookie refresh token nằm trong session của Electron (chưa kiểm đăng nhập thật: MySQL local tắt, không dùng tài khoản production).
+
+**Repo mobile** (`../mobile-app-book`, chưa commit):
+- `electron/main.cjs`: cửa sổ (tiêu đề cố định `Book AnhTester`, nhớ vị trí), giao thức `app://book` phục vụ `dist/` + fallback `index.html`, proxy `/api` + `/view-file`, zoom 80–200% (lưu `%APPDATA%\Book AnhTester\desktop-settings.json`), menu File / Edit / View / Help vi ⇄ en, About là hộp thoại native, thanh cuộn mảnh (CSS chèn khi chạy), luôn bật accessibility và tắt cơ chế ngừng vẽ khi cửa sổ bị che (để cây UI Automation không cũ).
+- `electron/preload.cjs`: `window.bookDesktop` (zoom, ngôn ngữ); phần tử có `id` chỉ chứa chữ được gắn `aria-label` = chữ để giữ AutomationId (VD `sign-in-email-helper-text`). `electron/menu-i18n.cjs`: nhãn menu. `electron-builder.yml`: bộ cài NSIS (Windows), `.dmg` universal ký ad-hoc (macOS).
+- `src/desktop/`: `ZoomControl` (nút `zoom-button` trên header + bảng `zoom-panel`), `DesktopBridge` (bong bóng `zoom-indicator`, báo ngôn ngữ cho menu). Gắn vào `layouts/mobile-layout`, `layouts/auth/layout.tsx`, `app.tsx`; trên Android / iOS / web tự ẩn.
+- `src/api/axios.ts`: bản desktop `URLBASE = ''`.
+- Lệnh: `bun run desktop`, `desktop:dev`, `desktop:dist:win`, `desktop:dist:mac`. README repo mobile mục 5.
+
+**Locator**: `id` HTML = AutomationId (Appium WinCore `accessibility id`), cùng tên với `resource-id` Android. Mới: `zoom-button`, `zoom-panel`, `zoom-title`, `zoom-out`, `zoom-slider`, `zoom-in`, `zoom-value` (role status, Name = `110%`), `zoom-reset`, `zoom-indicator`. `data-testid` không có trong cây UI Automation.
+
+**Web cần**: không. Nếu muốn web có tỉ lệ giao diện thì trình duyệt đã có sẵn Ctrl + / −.
 
