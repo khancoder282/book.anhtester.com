@@ -30,4 +30,4 @@ Lập 2026-12-11. Code ở repo mobile `D:\source-book.anhtester.com\mobile-app-
 - Menu cửa sổ Electron trên Windows: nút File / Edit / View / Help không có Invoke pattern, AutomationId tự sinh (`view_1`...) ⇒ tìm theo Name, click chuột.
 - WinCore click bằng **chuột thật** vào giữa phần tử và gửi phím vào cửa sổ đang focus ⇒ phần tử ngoài vùng nhìn thấy phải `windows: scrollIntoView` trước, phím tắt phải `windows: setFocus` cửa sổ app trước. Lần đầu chạy thiếu hai bước này, click/phím rơi sang app khác trên máy user (app Maono bật lên).
 - Java (JDK 17) trên máy này: `Unable to establish loopback connection` khi TEMP không tạo được socket AF_UNIX ⇒ `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\gtmp` (hoặc thư mục ngắn khác).
-- Máy có Appium 2.15 cài toàn cục; Appium 4 + WinCore lúc kiểm được cài riêng trong scratchpad (`APPIUM_HOME` riêng, `-DAPPIUM_BINARY_PATH=.../appium/build/lib/main.js`).
+- Từ 2026-12-12 máy cài **Appium 4.1.0 toàn cục** (đã gỡ Appium 2.15, xoá `~/.appium` cũ), driver `wincore@6.2.0` + `uiautomator2@10.8.2`. Cài npm toàn cục phải chạy trong terminal của user (run_in_terminal): `%APPDATA%\npm` bị app Claude ảo hoá.
