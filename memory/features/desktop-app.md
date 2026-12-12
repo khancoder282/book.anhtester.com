@@ -20,6 +20,8 @@ Lập 2026-12-11. Code ở repo mobile `D:\source-book.anhtester.com\mobile-app-
 - macOS / chạy từ source: so tag của `api.github.com/repos/anhtester/mobile-app-book/releases/latest` với `app.getVersion()` (`isNewer` trong `updater.cjs`).
 - Tên gói `package.json` là `book-anhtester` (trước là `book-ui-minimal` của template) ⇒ cache cập nhật ở `%LOCALAPPDATA%\book-anhtester-updater`.
 - Cửa sổ chỉ dùng lại vị trí đã lưu khi còn nằm trên một màn hình đang cắm (`restorableBounds`).
+- Test chức năng trên Windows (2026-12-12): Register / Login / Book / Zoom 26/26 PASS hai lần với backend local (`Suite_BookApp_Windows_Local.xml`, device `book_desktop_local` mở app kèm `--api-url=http://localhost:4566`). Ba bẫy đã xử lý trong `appium-java-v4`: (1) bộ gõ Telex của máy biến chữ khi WinCore gõ phím (`auto.test` → `auto.tét`) ⇒ `BasePage.setText` dùng `windows: setValue`; (2) UIA trả cả phần tử dưới mép cửa sổ với `displayed = false` ⇒ mọi locator Windows trong `AppBy` tự `windows: scrollIntoView`; (3) chữ ghép nhiều mẩu JSX thành nhiều nút Text ⇒ dòng `book-results` của app gộp thành một chuỗi + `id`.
+- MySQL của WAMP chạy được không cần admin: `c:\wamp64\bin\mysql\mysql8.4.13\bin\mysqld.exe --defaults-file=<my.ini> --console` (dịch vụ `wampmysqld64` cần admin).
 - Test WinCore mở app với `--no-update-check`, nếu không hộp thoại cập nhật (sau 8 giây) chặn test.
 - Cửa sổ Electron bị cửa sổ khác che thì Chromium ngừng cập nhật cây accessibility (WinCore đọc cây cũ) ⇒ `main.cjs` tắt `CalculateNativeWinOcclusion` + backgrounding.
 - `app.setName` phải chạy trước khi đọc `userData`, nếu không settings rơi vào `%APPDATA%\book-ui-minimal`.
